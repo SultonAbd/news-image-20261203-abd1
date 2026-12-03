@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Draw the 3 December 2026 world-news image (1024x1024 PNG) with PIL.
-Stories verified from CNN, BBC, AFP, Reuters, Al Jazeera on 3 Dec 2026."""
+Every story verified live on 3 Dec 2026: Houthi/Riyadh (Reuters),
+Eisenkot (Reuters), Nepal (AFP), Huang (Al Jazeera/Reuters), Gaza
+rescuers (Muslim Network TV), Kim visit ends (Reuters/Wikipedia)."""
 import math
 from PIL import Image, ImageDraw, ImageFont
 
@@ -52,24 +54,24 @@ def burst(cx, cy, r_out, r_in, n=8, rot=-90):
 
 # (accent, icon, headline, summary)
 STORIES = [
-    ((242, 193, 78), "capitol",
-     "EPSTEIN FILES BILL HEADS TO TRUMP",
-     "U.S. Senate clears it unanimously; the president must now decide whether to sign."),
     ((228, 87, 46), "burst",
-     "25 KILLED AS RUSSIA STRIKES KYIV",
-     "Missiles hit the capital and damage the German embassy; Rubio warns the war risks spreading."),
+     "HOUTHI MISSILE DEBRIS HITS RIYADH",
+     "Debris from an intercepted Houthi missile wounds four in an office tower."),
+    ((242, 193, 78), "capitol",
+     "EISENKOT BID TO OUST NETANYAHU",
+     "Allies break with Bennett and revive his bid to form a government."),
     ((46, 196, 182), "mountain",
      "NEPAL FLOOD TOLL JUMPS TO 5,366",
      "3,915 people missing since the August glacial flood are formally declared dead."),
     ((118, 185, 0), "chip",
-     "HUANG FACES SENATE OVER CHINA CHIPS",
+     "HUANG FACES SENATE OVER CHIPS",
      "Nvidia chief testifies as U.S. lawmakers probe how its AI chips reached China."),
-    ((76, 201, 240), "boat",
-     "100+ FEARED DEAD OFF MAURITANIA",
-     "A migrant boat sinks off West Africa; more than 100 people are feared drowned."),
+    ((76, 201, 240), "rain",
+     "GAZA RESCUERS OVERWHELMED",
+     "Crews answer 558 of 3,100 calls as floods swamp tents and wards."),
     ((239, 71, 111), "flag",
-     "KIM'S FIRST CHINA VISIT IN A DECADE",
-     "North Korea's leader visits Beijing for the first time in over a decade."),
+     "KIM'S STATE VISIT TO CHINA ENDS",
+     "First such visit by a North Korean leader in 44 years ends in Tianjin."),
 ]
 
 
@@ -110,6 +112,13 @@ def draw_icon(d, kind, x, y, s, color):
         for wy in (64, 74):
             d.arc([x + 2, y + wy - 8, x + 36, y + wy + 8], 0, 180, fill=(120, 180, 220), width=3)
             d.arc([x + 36, y + wy - 8, x + 70, y + wy + 8], 0, 180, fill=(120, 180, 220), width=3)
+    elif kind == "rain":
+        d.ellipse([x + 8, y + 14, x + 40, y + 38], fill=color)
+        d.ellipse([x + 28, y + 8, x + 62, y + 36], fill=color)
+        d.ellipse([x + 44, y + 16, x + 70, y + 38], fill=color)
+        d.rectangle([x + 8, y + 30, x + 70, y + 38], fill=color)
+        for dx in (16, 34, 52):
+            d.line([x + dx, y + 48, x + dx - 6, y + 64], fill=(120, 180, 220), width=4)
     elif kind == "flag":
         d.ellipse([cx - 32, cy - 32, cx + 32, cy + 32], outline=color, width=4)
         d.polygon(star(cx, cy, 20, 8), fill=color)
@@ -129,7 +138,7 @@ def main():
     f_sub = font(FR, 24)
     d.text((48, 34), "WORLD NEWS  •  THE DAY IN SIX STORIES", font=f_kicker, fill=GOLD)
     d.text((48, 72), "THURSDAY, 3 DECEMBER 2026", font=f_date, fill=WHITE)
-    d.text((48, 142), "Six stories that defined the day, across five continents.",
+    d.text((48, 142), "Six stories that defined the day.",
            font=f_sub, fill=MUTED)
     d.line([48, 186, W - 48, 186], fill=PANEL_LINE, width=2)
 
@@ -159,7 +168,7 @@ def main():
     # footer
     f_foot = font(FR, 18)
     d.line([48, 962, W - 48, 962], fill=PANEL_LINE, width=2)
-    d.text((48, 974), "Sources: CNN  •  BBC  •  AFP  •  Reuters  •  Al Jazeera  —  all events reported 3 Dec 2026",
+    d.text((48, 974), "Sources: Reuters  •  AFP  •  Al Jazeera  •  CNN  •  MNTV  —  all events reported 3 Dec 2026",
            font=f_foot, fill=FAINT)
 
     img.save("entry.png", "PNG")
